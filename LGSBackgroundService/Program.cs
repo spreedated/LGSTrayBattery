@@ -14,14 +14,14 @@ namespace LGSBackgroundService
 {
     internal static class Program
     {
-        private readonly static LogEventLevel minimumLevel = LogEventLevel.Verbose;
+        private readonly static LogEventLevel _minimumLevel = LogEventLevel.Verbose;
 
         private static void Main(string[] args)
         {
             Log.Logger = new LoggerConfiguration()
                 .MinimumLevel.Verbose()
                 .Enrich.FromLogContext()
-                .WriteTo.Debug(restrictedToMinimumLevel: minimumLevel)
+                .WriteTo.Debug(restrictedToMinimumLevel: _minimumLevel)
                 .Enrich.WithProperty("Application", typeof(Program).Assembly.GetName().Name)
                 .CreateLogger();
 
